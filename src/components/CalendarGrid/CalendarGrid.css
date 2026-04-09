@@ -1,0 +1,81 @@
+.calendar-grid-container {
+  flex: 0.65;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.weekday-label {
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--c-text-main);
+  letter-spacing: 0.05em;
+}
+
+.weekday-label.weekend {
+  color: var(--c-accent); 
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.day-cell {
+  background: none;
+  font-family: var(--font-base);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--c-text-main);
+  padding: 8px 0;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.day-cell.weekend-day {
+  color: var(--c-accent);
+}
+
+.day-cell.today {
+  border: 1px solid var(--c-accent); 
+}
+
+.day-cell.selected {
+  background-color: var(--c-accent);
+  color: #fff;
+  border-radius: 4px; 
+}
+
+.day-cell.in-range {
+  background-color: var(--c-range-bg);
+  color: var(--c-accent);
+}
+
+.day-cell:hover:not(.empty) {
+  background-color: var(--c-range-bg);
+}
+
+.calendar-controls {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.nav-button {
+  color: var(--c-text-muted);
+  font-weight: 700;
+  padding: 2px 8px;
+  background: none;
+  font-size: 14px;
+}
+
+.nav-button:hover {
+  color: var(--c-accent);
+}
+

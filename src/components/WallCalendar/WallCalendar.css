@@ -1,0 +1,71 @@
+.wall-calendar.full-paper-layout {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 700px;
+  min-height: 850px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  
+  /* Very sophisticated, soft layered diffusion shadow to pop off the white background */
+  box-shadow: 
+    0px 30px 60px -15px rgba(0,0,0,0.1),
+    0px 15px 25px -10px rgba(0,0,0,0.05),
+    0px 0px 5px 1px rgba(0,0,0,0.02);
+}
+
+.calendar-binding {
+  position: absolute;
+  top: -12px; 
+  left: 0;
+  right: 0;
+  height: 24px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 50;
+  padding: 0 5%;
+}
+
+.binding-hole {
+  width: 10px;
+  height: 10px;
+  background-color: #f1f5f9; 
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+.binding-ring {
+  width: 4px;
+  height: 28px;
+  /* Clean, bright minimal silver reflection */
+  background: linear-gradient(90deg, #e2e8f0 0%, #ffffff 50%, #cbd5e1 100%);
+  border-radius: 2px;
+  box-shadow: 1px 2px 4px rgba(14, 165, 233, 0.15);
+  position: absolute;
+  top: -12px;
+  left: 3px;
+}
+
+.calendar-bottom-half {
+  display: flex;
+  flex-direction: row;
+  padding: 2.5rem; /* Larger padding like actual paper margins */
+  flex: 1;
+  gap: 2.5rem;
+}
+
+/* Responsiveness overrides */
+@media (max-width: 650px) {
+  .calendar-bottom-half {
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  .binding-hole {
+    width: 10px;
+    height: 10px;
+  }
+}
